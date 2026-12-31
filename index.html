@@ -3,84 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>老板影视导航</title>
-<meta name="description" content="正版免费看 · 点过去就能播">
+<title>老板的赛博空间</title>
+<meta name="description" content="2027 · 海宁 · 学技能赚钱">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{min-height:100vh;font-family:"PingFang SC","Microsoft YaHei",sans-serif;color:#eaf2ff;background:linear-gradient(180deg,#020617 0%,#0a1f4d 45%,#123a8a 75%,#0b5fa5 100%)}
-body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(rgba(255,255,255,.55) 1px,transparent 1px),radial-gradient(rgba(255,255,255,.35) 1px,transparent 1px);background-size:90px 90px,140px 140px;background-position:0 0,45px 70px;pointer-events:none}
-.wrap{position:relative;max-width:1000px;margin:0 auto;padding:64px 24px 40px;text-align:center}
-.badge{display:inline-block;padding:8px 18px;border:2px solid #38bdf8;color:#7dd3fc;font-size:14px;letter-spacing:4px;background:rgba(2,6,23,.6)}
-h1{margin:30px 0 16px;font-size:clamp(44px,10vw,84px);font-weight:900;letter-spacing:4px;color:#fff;text-shadow:4px 4px 0 #123a8a}
-.sub{font-size:clamp(19px,4.5vw,30px);color:#bae6fd;letter-spacing:3px}
-.line{width:180px;height:8px;margin:32px auto;background:repeating-linear-gradient(90deg,#facc15 0 16px,transparent 16px 32px)}
-.hero{margin:0 auto 36px;max-width:860px}
-.hero video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:3px solid #38bdf8;box-shadow:10px 10px 0 rgba(2,6,23,.75);background:#020617}
-.hero p{margin-top:12px;color:#bae6fd;font-size:14px;letter-spacing:2px}
-.search{max-width:760px;margin:0 auto 40px;background:rgba(8,25,64,.78);border:2px solid rgba(56,189,248,.65);padding:28px 24px;box-shadow:8px 8px 0 rgba(2,6,23,.65)}
-.search h2{font-size:24px;letter-spacing:2px;margin-bottom:8px}
-.search p{color:#bfdbfe;line-height:1.7;margin-bottom:18px}
-.search input{width:100%;padding:14px 16px;font-size:18px;color:#0f172a;background:#eff6ff;border:3px solid #38bdf8;outline:none}
-.search input:focus{border-color:#facc15}
-.results{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}
-.results a{display:inline-block;padding:12px 20px;background:#facc15;color:#111827;font-weight:700;text-decoration:none;border:2px solid #facc15}
-.results a:hover{background:transparent;color:#facc15}
-.hint{color:#93c5fd;font-size:14px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
-.card{display:block;text-decoration:none;background:rgba(8,25,64,.78);border:2px solid rgba(56,189,248,.65);padding:30px 26px;box-shadow:8px 8px 0 rgba(2,6,23,.65);transition:transform .15s,border-color .15s}
-.card:hover{transform:translate(-3px,-3px);border-color:#facc15}
-.icon{font-size:44px;line-height:1}
-.card h2{margin:18px 0 12px;font-size:26px;color:#fff;letter-spacing:2px}
-.card p{font-size:16px;line-height:1.8;color:#bfdbfe}
-.tag{display:inline-block;margin-top:18px;padding:4px 12px;background:#facc15;color:#111827;font-size:13px;font-weight:700;letter-spacing:2px}
-footer{margin-top:64px;padding-top:26px;border-top:2px dashed rgba(125,211,252,.5);color:#93c5fd;font-size:15px;line-height:1.9;letter-spacing:1px}
+:root{--cyan:#00f0ff;--magenta:#ff2bd6;--bg:#030308}
+body{min-height:100vh;background:var(--bg);color:#e8fbff;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:hidden}
+#stars{position:fixed;inset:0;z-index:0}
+.grid{position:fixed;inset:0;z-index:0;background-image:linear-gradient(rgba(0,240,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,.14) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 35%,#000 30%,transparent 85%);animation:gridmove 6s linear infinite}
+@keyframes gridmove{to{background-position:0 44px,44px 0}}
+.scan{position:fixed;inset:0;z-index:50;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+.scan::after{content:"";position:absolute;left:0;right:0;height:120px;background:linear-gradient(180deg,transparent,rgba(0,240,255,.10),transparent);animation:sweep 5s linear infinite}
+@keyframes sweep{from{top:-140px}to{top:110%}}
+.glow{position:fixed;width:60vmax;height:60vmax;border-radius:50%;filter:blur(90px);opacity:.35;z-index:0;pointer-events:none;animation:breathe 5s ease-in-out infinite alternate}
+.g1{background:#ff2bd6;top:-25vmax;left:-15vmax}
+.g2{background:#00a3ff;bottom:-30vmax;right:-15vmax;animation-delay:-2.5s}
+@keyframes breathe{from{opacity:.2;transform:scale(.92)}to{opacity:.45;transform:scale(1.08)}}
+main{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:72px 24px 48px;text-align:center}
+.badge{display:inline-block;padding:8px 18px;border:1px solid var(--cyan);color:var(--cyan);letter-spacing:4px;font-size:13px;box-shadow:0 0 18px rgba(0,240,255,.55),inset 0 0 14px rgba(0,240,255,.25);clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+h1{position:relative;display:inline-block;margin:34px 0 18px;font-size:clamp(42px,10vw,92px);font-weight:900;letter-spacing:6px;color:#fff;text-shadow:0 0 8px var(--cyan),0 0 28px var(--cyan),0 0 60px rgba(255,43,214,.8)}
+h1::before,h1::after{content:attr(data-text);position:absolute;inset:0;overflow:hidden}
+h1::before{color:var(--cyan);animation:glitch1 2.4s steps(2) infinite;clip-path:inset(12% 0 58% 0)}
+h1::after{color:var(--magenta);animation:glitch2 1.9s steps(2) infinite;clip-path:inset(62% 0 8% 0)}
+@keyframes glitch1{0%,86%{transform:none;opacity:0}88%{transform:translate(-5px,2px);opacity:.9}92%{transform:translate(4px,-1px);opacity:.9}96%,100%{transform:none;opacity:0}}
+@keyframes glitch2{0%,80%{transform:none;opacity:0}83%{transform:translate(5px,-2px);opacity:.9}88%{transform:translate(-4px,1px);opacity:.9}93%,100%{transform:none;opacity:0}}
+.sub{font-size:clamp(18px,4.5vw,30px);letter-spacing:6px;color:#ffd7f7;text-shadow:0 0 14px var(--magenta)}
+.rule{width:min(520px,80%);height:2px;margin:36px auto;background:linear-gradient(90deg,transparent,var(--cyan),var(--magenta),transparent);box-shadow:0 0 16px var(--cyan)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;text-align:left}
+.card{position:relative;padding:34px 28px;background:rgba(4,16,28,.72);border:1px solid rgba(0,240,255,.65);box-shadow:0 0 18px rgba(0,240,255,.25),inset 0 0 24px rgba(0,240,255,.08);clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 22px);transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:nth-child(2){border-color:rgba(255,43,214,.7);box-shadow:0 0 18px rgba(255,43,214,.3),inset 0 0 24px rgba(255,43,214,.08)}
+.card:hover{transform:translateY(-8px);border-color:#fff;box-shadow:0 0 34px rgba(0,240,255,.85),0 0 70px rgba(255,43,214,.55),inset 0 0 30px rgba(0,240,255,.22)}
+.no{font-family:ui-monospace,Menlo,monospace;color:var(--magenta);letter-spacing:3px;font-size:13px;text-shadow:0 0 10px var(--magenta)}
+.icon{font-size:46px;margin:18px 0 6px;filter:drop-shadow(0 0 12px var(--cyan))}
+.card h2{font-size:28px;letter-spacing:3px;margin:10px 0 12px;color:#fff;text-shadow:0 0 14px var(--cyan)}
+.card p{line-height:1.9;color:#b9e9f5;font-size:16px}
+.tag{display:inline-block;margin-top:20px;padding:5px 14px;border:1px solid var(--magenta);color:#ffd7f7;font-size:13px;letter-spacing:2px;box-shadow:0 0 12px rgba(255,43,214,.5)}
+footer{margin-top:70px;padding-top:28px;border-top:1px dashed rgba(0,240,255,.45);font-family:ui-monospace,Menlo,monospace;letter-spacing:2px;color:#9beeff;text-shadow:0 0 10px rgba(0,240,255,.8)}
+.cursor{display:inline-block;width:11px;height:20px;margin-left:8px;vertical-align:-3px;background:var(--cyan);box-shadow:0 0 14px var(--cyan);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main class="wrap">
-<span class="badge">★ 免费影视导航 ★</span>
-<h1>老板影视导航</h1>
-<p class="sub">正版免费看 · 点过去就能播</p>
-<div class="line"></div>
-<section class="hero">
-<video autoplay muted loop playsinline src="https://cdn.pixabay.com/video/2024/02/26/201998-916812027_large.mp4"></video>
-<p>🎬 选个平台，今晚开播</p>
-</section>
-<section class="search">
-<h2>🔍 搜片名</h2>
-<p>输入片名，生成去各平台搜索的链接，点开就能找正版播放。</p>
-<input id="q" type="search" placeholder="比如：狂飙、流浪地球、甄嬛传" autocomplete="off">
-<div class="results" id="results"><span class="hint">输入片名后，这里会出现搜索按钮</span></div>
-</section>
+<canvas id="stars"></canvas>
+<div class="grid"></div><div class="glow g1"></div><div class="glow g2"></div><div class="scan"></div>
+<main>
+<div class="badge">SYSTEM ONLINE // 2077 MODE</div><br>
+<h1 data-text="老板的赛博空间">老板的赛博空间</h1>
+<p class="sub">2027 · 海宁 · 学技能赚钱</p>
+<div class="rule"></div>
 <section class="cards">
-<a class="card" href="https://www.iqiyi.com" target="_blank" rel="noopener"><div class="icon">📺</div><h2>爱奇艺</h2><p>免费看热门剧集、电影和综艺，带广告的免费内容很多。</p><span class="tag">去看 →</span></a>
-<a class="card" href="https://v.qq.com" target="_blank" rel="noopener"><div class="icon">🐧</div><h2>腾讯视频</h2><p>免费看国产剧、动漫和电影，不少老剧可以免费追完。</p><span class="tag">去看 →</span></a>
-<a class="card" href="https://www.youku.com" target="_blank" rel="noopener"><div class="icon">🎞️</div><h2>优酷</h2><p>免费看经典港剧、老电影和综艺，怀旧片库很丰富。</p><span class="tag">去看 →</span></a>
-<a class="card" href="https://www.bilibili.com" target="_blank" rel="noopener"><div class="icon">📡</div><h2>哔哩哔哩</h2><p>免费看动漫、纪录片和老电影，还有海量影视解说。</p><span class="tag">去看 →</span></a>
-<a class="card" href="https://www.mgtv.com" target="_blank" rel="noopener"><div class="icon">🥭</div><h2>芒果TV</h2><p>免费看湖南卫视综艺和热播剧，综艺免费内容最全。</p><span class="tag">去看 →</span></a>
-<a class="card" href="https://www.ixigua.com" target="_blank" rel="noopener"><div class="icon">🍉</div><h2>西瓜视频</h2><p>免费看电影、电视剧和短剧，刷着刷着就找到想看的。</p><span class="tag">去看 →</span></a>
+<article class="card"><div class="no">MODULE_01</div><div class="icon">🏢</div><h2>AI 办公楼</h2><p>把 AI 工具装进日常办公：写文案、做表格、整资料，效率直接拉满，省下的时间都是钱。</p><span class="tag">效率拉满</span></article>
+<article class="card"><div class="no">MODULE_02</div><div class="icon">🧧</div><h2>薅羊毛</h2><p>盯紧优惠、补贴与福利活动，能省一分是一分。信息差就是利润，羊毛薅得明明白白。</p><span class="tag">能省则省</span></article>
+<article class="card"><div class="no">MODULE_03</div><div class="icon">🎬</div><h2>视频创作</h2><p>从选题、脚本到剪辑发布，一条龙练起来。把技能变成作品，把作品变成收入。</p><span class="tag">作品变现</span></article>
 </section>
-<footer>本站只做导航，视频在各平台正版播放<br>老板影视导航 · 免费看，不花冤枉钱</footer>
+<footer>&gt; Muse 副总带队干活中<span class="cursor"></span></footer>
 </main>
 <script>
-var q=document.getElementById('q'),box=document.getElementById('results');
-function render(){
-var k=q.value.trim();
-if(!k){box.innerHTML='<span class="hint">输入片名后，这里会出现搜索按钮</span>';return;}
-var e=encodeURIComponent(k);
-var links=[
-['去爱奇艺搜「'+k+'」','https://so.iqiyi.com/so/q_'+e],
-['去腾讯视频搜「'+k+'」','https://v.qq.com/x/search/?q='+e],
-['去哔哩哔哩搜「'+k+'」','https://search.bilibili.com/all?keyword='+e]
-];
-box.innerHTML='';
-links.forEach(function(item){
-var a=document.createElement('a');
-a.textContent=item[0];a.href=item[1];a.target='_blank';a.rel='noopener';
-box.appendChild(a);
-});
-}
-q.addEventListener('input',render);
+const c=document.getElementById('stars'),x=c.getContext('2d');let w,h,ps=[];
+function size(){w=c.width=innerWidth;h=c.height=innerHeight;ps=Array.from({length:110},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.8+.4,s:Math.random()*.45+.12,m:Math.random()>.72}))}
+size();addEventListener('resize',size);
+(function tick(){x.clearRect(0,0,w,h);for(const p of ps){p.y-=p.s;if(p.y<-4){p.y=h+4;p.x=Math.random()*w}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle=p.m?'rgba(255,43,214,.9)':'rgba(0,240,255,.9)';x.shadowBlur=12;x.shadowColor=x.fillStyle;x.fill()}requestAnimationFrame(tick)})();
 </script>
 </body>
 </html>
