@@ -1,5 +1,42 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><title>老板的网站</title></head>
-<body><h1>老板的网站已上线</h1></body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>老板的网站</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;font-family:"PingFang SC","Microsoft YaHei",sans-serif;color:#eaf2ff;background:linear-gradient(160deg,#020617 0%,#0a1f4d 45%,#123a8a 75%,#0b5fa5 100%);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(rgba(255,255,255,.55) 1px,transparent 1.5px),radial-gradient(rgba(125,211,252,.5) 1px,transparent 1.5px);background-size:90px 90px,140px 140px;background-position:0 0,40px 60px;opacity:.5;pointer-events:none}
+.wrap{position:relative;max-width:1000px;margin:0 auto;padding:72px 24px 40px;text-align:center}
+.badge{display:inline-block;padding:8px 18px;border:2px solid #38bdf8;color:#7dd3fc;font-size:14px;letter-spacing:4px;background:rgba(2,6,23,.55);box-shadow:4px 4px 0 #0369a1}
+h1{margin:34px 0 18px;font-family:"Courier New",monospace;font-size:clamp(48px,11vw,96px);font-weight:900;letter-spacing:8px;color:#fff;text-shadow:4px 0 0 #38bdf8,8px 0 0 #1d4ed8,12px 12px 0 rgba(2,6,23,.65)}
+.sub{font-size:clamp(20px,4.5vw,32px);color:#bae6fd;letter-spacing:3px}
+.line{width:180px;height:8px;margin:36px auto;background:repeating-linear-gradient(90deg,#facc15 0 16px,transparent 16px 24px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:10px;text-align:left}
+.card{background:rgba(8,25,64,.78);border:2px solid rgba(56,189,248,.65);padding:30px 26px;box-shadow:8px 8px 0 rgba(2,6,23,.7);transition:transform .2s,border-color .2s}
+.card:hover{transform:translate(-3px,-3px);border-color:#facc15}
+.icon{font-size:44px;line-height:1}
+.card h2{margin:18px 0 12px;font-size:26px;color:#fff;letter-spacing:2px}
+.card p{font-size:16px;line-height:1.8;color:#bfdbfe}
+.tag{display:inline-block;margin-top:18px;padding:4px 12px;background:#facc15;color:#111827;font-size:13px;font-weight:700;letter-spacing:2px}
+footer{margin-top:64px;padding-top:26px;border-top:2px dashed rgba(125,211,252,.5);color:#93c5fd;font-size:16px;letter-spacing:2px}
+.blink{color:#facc15;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<span class="badge">★ 个人主页 ★</span>
+<h1>老板的网站</h1>
+<p class="sub">2027 在海宁学技能赚钱</p>
+<div class="line"></div>
+<section class="cards">
+<article class="card"><div class="icon">🏢</div><h2>AI 办公楼</h2><p>把 AI 请进办公室：写文案、做表格、整资料，重复的活儿交给机器，老板只管拍板。</p><span class="tag">效率拉满</span></article>
+<article class="card"><div class="icon">🐑</div><h2>薅羊毛</h2><p>优惠券、活动、免费额度，一个不落。省下来的每一分钱，都是实打实的利润。</p><span class="tag">能省则省</span></article>
+<article class="card"><div class="icon">🎬</div><h2>视频创作</h2><p>选题、脚本、剪辑一条龙，用短视频记录学技能、搞钱的每一天，慢慢做成自己的 IP。</p><span class="tag">持续更新</span></article>
+</section>
+<footer>Muse 副总带队干活中<span class="blink">_</span></footer>
+</main>
+</body>
 </html>
