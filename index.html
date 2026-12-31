@@ -3,40 +3,84 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>老板的网站</title>
+<title>老板影视导航</title>
+<meta name="description" content="正版免费看 · 点过去就能播">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{min-height:100vh;font-family:"PingFang SC","Microsoft YaHei",sans-serif;color:#eaf2ff;background:linear-gradient(160deg,#020617 0%,#0a1f4d 45%,#123a8a 75%,#0b5fa5 100%);overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(rgba(255,255,255,.55) 1px,transparent 1.5px),radial-gradient(rgba(125,211,252,.5) 1px,transparent 1.5px);background-size:90px 90px,140px 140px;background-position:0 0,40px 60px;opacity:.5;pointer-events:none}
-.wrap{position:relative;max-width:1000px;margin:0 auto;padding:72px 24px 40px;text-align:center}
-.badge{display:inline-block;padding:8px 18px;border:2px solid #38bdf8;color:#7dd3fc;font-size:14px;letter-spacing:4px;background:rgba(2,6,23,.55);box-shadow:4px 4px 0 #0369a1}
-h1{margin:34px 0 18px;font-family:"Courier New",monospace;font-size:clamp(48px,11vw,96px);font-weight:900;letter-spacing:8px;color:#fff;text-shadow:4px 0 0 #38bdf8,8px 0 0 #1d4ed8,12px 12px 0 rgba(2,6,23,.65)}
-.sub{font-size:clamp(20px,4.5vw,32px);color:#bae6fd;letter-spacing:3px}
-.line{width:180px;height:8px;margin:36px auto;background:repeating-linear-gradient(90deg,#facc15 0 16px,transparent 16px 24px)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:10px;text-align:left}
-.card{background:rgba(8,25,64,.78);border:2px solid rgba(56,189,248,.65);padding:30px 26px;box-shadow:8px 8px 0 rgba(2,6,23,.7);transition:transform .2s,border-color .2s}
+body{min-height:100vh;font-family:"PingFang SC","Microsoft YaHei",sans-serif;color:#eaf2ff;background:linear-gradient(180deg,#020617 0%,#0a1f4d 45%,#123a8a 75%,#0b5fa5 100%)}
+body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(rgba(255,255,255,.55) 1px,transparent 1px),radial-gradient(rgba(255,255,255,.35) 1px,transparent 1px);background-size:90px 90px,140px 140px;background-position:0 0,45px 70px;pointer-events:none}
+.wrap{position:relative;max-width:1000px;margin:0 auto;padding:64px 24px 40px;text-align:center}
+.badge{display:inline-block;padding:8px 18px;border:2px solid #38bdf8;color:#7dd3fc;font-size:14px;letter-spacing:4px;background:rgba(2,6,23,.6)}
+h1{margin:30px 0 16px;font-size:clamp(44px,10vw,84px);font-weight:900;letter-spacing:4px;color:#fff;text-shadow:4px 4px 0 #123a8a}
+.sub{font-size:clamp(19px,4.5vw,30px);color:#bae6fd;letter-spacing:3px}
+.line{width:180px;height:8px;margin:32px auto;background:repeating-linear-gradient(90deg,#facc15 0 16px,transparent 16px 32px)}
+.hero{margin:0 auto 36px;max-width:860px}
+.hero video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:3px solid #38bdf8;box-shadow:10px 10px 0 rgba(2,6,23,.75);background:#020617}
+.hero p{margin-top:12px;color:#bae6fd;font-size:14px;letter-spacing:2px}
+.search{max-width:760px;margin:0 auto 40px;background:rgba(8,25,64,.78);border:2px solid rgba(56,189,248,.65);padding:28px 24px;box-shadow:8px 8px 0 rgba(2,6,23,.65)}
+.search h2{font-size:24px;letter-spacing:2px;margin-bottom:8px}
+.search p{color:#bfdbfe;line-height:1.7;margin-bottom:18px}
+.search input{width:100%;padding:14px 16px;font-size:18px;color:#0f172a;background:#eff6ff;border:3px solid #38bdf8;outline:none}
+.search input:focus{border-color:#facc15}
+.results{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}
+.results a{display:inline-block;padding:12px 20px;background:#facc15;color:#111827;font-weight:700;text-decoration:none;border:2px solid #facc15}
+.results a:hover{background:transparent;color:#facc15}
+.hint{color:#93c5fd;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.card{display:block;text-decoration:none;background:rgba(8,25,64,.78);border:2px solid rgba(56,189,248,.65);padding:30px 26px;box-shadow:8px 8px 0 rgba(2,6,23,.65);transition:transform .15s,border-color .15s}
 .card:hover{transform:translate(-3px,-3px);border-color:#facc15}
 .icon{font-size:44px;line-height:1}
 .card h2{margin:18px 0 12px;font-size:26px;color:#fff;letter-spacing:2px}
 .card p{font-size:16px;line-height:1.8;color:#bfdbfe}
 .tag{display:inline-block;margin-top:18px;padding:4px 12px;background:#facc15;color:#111827;font-size:13px;font-weight:700;letter-spacing:2px}
-footer{margin-top:64px;padding-top:26px;border-top:2px dashed rgba(125,211,252,.5);color:#93c5fd;font-size:16px;letter-spacing:2px}
-.blink{color:#facc15;animation:b 1s steps(1) infinite}
-@keyframes b{50%{opacity:0}}
+footer{margin-top:64px;padding-top:26px;border-top:2px dashed rgba(125,211,252,.5);color:#93c5fd;font-size:15px;line-height:1.9;letter-spacing:1px}
 </style>
 </head>
 <body>
 <main class="wrap">
-<span class="badge">★ 个人主页 ★</span>
-<h1>老板的网站</h1>
-<p class="sub">2027 在海宁学技能赚钱</p>
-<div class="line"></div><section style="margin:10px auto 36px;max-width:860px"><video autoplay muted loop playsinline src="https://cdn.pixabay.com/video/2024/02/26/201998-916812027_large.mp4" style="width:100%;height:auto;display:block;border-radius:18px;border:2px solid rgba(125,211,252,.65)"></video><p style="margin-top:10px;font-size:13px;color:#93c5fd">风景视频：雪山下的高山湖 · 来源 Pixabay（免费许可，可商用）</p></section>
-<section class="cards">
-<article class="card"><div class="icon">🏢</div><h2>AI 办公楼</h2><p>把 AI 请进办公室：写文案、做表格、整资料，重复的活儿交给机器，老板只管拍板。</p><span class="tag">效率拉满</span></article>
-<article class="card"><div class="icon">🐑</div><h2>薅羊毛</h2><p>优惠券、活动、免费额度，一个不落。省下来的每一分钱，都是实打实的利润。</p><span class="tag">能省则省</span></article>
-<article class="card"><div class="icon">🎬</div><h2>视频创作</h2><p>选题、脚本、剪辑一条龙，用短视频记录学技能、搞钱的每一天，慢慢做成自己的 IP。</p><span class="tag">持续更新</span></article>
+<span class="badge">★ 免费影视导航 ★</span>
+<h1>老板影视导航</h1>
+<p class="sub">正版免费看 · 点过去就能播</p>
+<div class="line"></div>
+<section class="hero">
+<video autoplay muted loop playsinline src="https://cdn.pixabay.com/video/2024/02/26/201998-916812027_large.mp4"></video>
+<p>🎬 选个平台，今晚开播</p>
 </section>
-<footer>Muse 副总带队干活中<span class="blink">_</span></footer>
+<section class="search">
+<h2>🔍 搜片名</h2>
+<p>输入片名，生成去各平台搜索的链接，点开就能找正版播放。</p>
+<input id="q" type="search" placeholder="比如：狂飙、流浪地球、甄嬛传" autocomplete="off">
+<div class="results" id="results"><span class="hint">输入片名后，这里会出现搜索按钮</span></div>
+</section>
+<section class="cards">
+<a class="card" href="https://www.iqiyi.com" target="_blank" rel="noopener"><div class="icon">📺</div><h2>爱奇艺</h2><p>免费看热门剧集、电影和综艺，带广告的免费内容很多。</p><span class="tag">去看 →</span></a>
+<a class="card" href="https://v.qq.com" target="_blank" rel="noopener"><div class="icon">🐧</div><h2>腾讯视频</h2><p>免费看国产剧、动漫和电影，不少老剧可以免费追完。</p><span class="tag">去看 →</span></a>
+<a class="card" href="https://www.youku.com" target="_blank" rel="noopener"><div class="icon">🎞️</div><h2>优酷</h2><p>免费看经典港剧、老电影和综艺，怀旧片库很丰富。</p><span class="tag">去看 →</span></a>
+<a class="card" href="https://www.bilibili.com" target="_blank" rel="noopener"><div class="icon">📡</div><h2>哔哩哔哩</h2><p>免费看动漫、纪录片和老电影，还有海量影视解说。</p><span class="tag">去看 →</span></a>
+<a class="card" href="https://www.mgtv.com" target="_blank" rel="noopener"><div class="icon">🥭</div><h2>芒果TV</h2><p>免费看湖南卫视综艺和热播剧，综艺免费内容最全。</p><span class="tag">去看 →</span></a>
+<a class="card" href="https://www.ixigua.com" target="_blank" rel="noopener"><div class="icon">🍉</div><h2>西瓜视频</h2><p>免费看电影、电视剧和短剧，刷着刷着就找到想看的。</p><span class="tag">去看 →</span></a>
+</section>
+<footer>本站只做导航，视频在各平台正版播放<br>老板影视导航 · 免费看，不花冤枉钱</footer>
 </main>
+<script>
+var q=document.getElementById('q'),box=document.getElementById('results');
+function render(){
+var k=q.value.trim();
+if(!k){box.innerHTML='<span class="hint">输入片名后，这里会出现搜索按钮</span>';return;}
+var e=encodeURIComponent(k);
+var links=[
+['去爱奇艺搜「'+k+'」','https://so.iqiyi.com/so/q_'+e],
+['去腾讯视频搜「'+k+'」','https://v.qq.com/x/search/?q='+e],
+['去哔哩哔哩搜「'+k+'」','https://search.bilibili.com/all?keyword='+e]
+];
+box.innerHTML='';
+links.forEach(function(item){
+var a=document.createElement('a');
+a.textContent=item[0];a.href=item[1];a.target='_blank';a.rel='noopener';
+box.appendChild(a);
+});
+}
+q.addEventListener('input',render);
+</script>
 </body>
 </html>
