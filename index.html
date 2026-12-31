@@ -168,3 +168,100 @@ document.getElementById("marqueeTrack").innerHTML=html;
 </script>
 </body>
 </html>
+
+<!-- 增补：音乐播放器 + 拖曳粒子流/点击扫描波/卡片故障碎裂/入场撕裂 -->
+<style>
+#fxCanvas{position:fixed;inset:0;z-index:65;pointer-events:none}
+#musicBtn{position:fixed;right:18px;bottom:54px;z-index:85;display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;border:1px solid #00f0ff;background:rgba(4,0,24,.85);color:#fff;font:700 13px ui-monospace,monospace;letter-spacing:1px;cursor:pointer;box-shadow:0 0 18px rgba(0,240,255,.55),0 0 44px rgba(255,46,136,.35);transition:.3s;backdrop-filter:blur(6px)}
+#musicBtn:hover{border-color:#ff2e88;transform:translateY(-2px);box-shadow:0 0 26px #ff2e88,0 0 60px rgba(0,240,255,.6)}
+#musicBtn .eq{display:flex;gap:3px;align-items:flex-end;height:16px}
+#musicBtn .eq i{width:3px;height:5px;background:#00f0ff;box-shadow:0 0 8px #00f0ff}
+#musicBtn.playing .eq i{animation:eqBounce .7s ease-in-out infinite alternate}
+#musicBtn.playing .eq i:nth-child(2){animation-delay:.18s;background:#ff2e88;box-shadow:0 0 8px #ff2e88}
+#musicBtn.playing .eq i:nth-child(3){animation-delay:.36s}
+@keyframes eqBounce{from{height:4px}to{height:16px}}
+.card .pixel{position:absolute;pointer-events:none;z-index:5;animation:pixelFly .65s steps(6) forwards;mix-blend-mode:screen}
+@keyframes pixelFly{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+.card:hover{animation:breathe 3.2s ease-in-out infinite,cardTear .32s steps(2) 2}
+@keyframes cardTear{25%{clip-path:inset(6% 0 62% 0);translate:-5px 2px}50%{clip-path:inset(48% 0 18% 0);translate:6px -2px}75%{clip-path:inset(22% 0 44% 0);translate:-3px 0}100%{clip-path:none;translate:0}}
+#boot{position:fixed;inset:0;z-index:200;pointer-events:none;display:grid;place-items:center}
+#boot .strip{position:absolute;left:0;right:0;background:linear-gradient(90deg,#030014,#12002e 55%,#030014);border-bottom:1px solid rgba(0,240,255,.7);box-shadow:0 2px 18px rgba(255,46,136,.55)}
+#boot .bootText{position:relative;z-index:2;text-align:center;color:#fff;font:800 clamp(20px,4.5vw,44px) ui-monospace,monospace;letter-spacing:4px;text-shadow:4px 0 #ff2e88,-4px 0 #00f0ff,0 0 34px rgba(157,77,255,.9);animation:bootText .25s steps(2) 5}
+#boot .bootText small{display:block;margin-top:12px;font-size:13px;color:#00f0ff;letter-spacing:6px}
+@keyframes bootText{50%{transform:translate(5px,-3px) skewX(-6deg);opacity:.55}}
+@media(max-width:760px){#musicBtn{right:12px;bottom:50px;padding:10px 14px;font-size:12px}}
+</style>
+<canvas id="fxCanvas" aria-hidden="true"></canvas>
+<button id="musicBtn" type="button" aria-label="播放或暂停背景音乐 Neon Laser Horizon" title="Neon Laser Horizon — Kevin MacLeod (incompetech.com), CC BY 4.0"><span id="musicIcon">▶</span><span>NEON LASER HORIZON</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+<audio id="bgm" loop preload="none" src="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Neon%20Laser%20Horizon.mp3"></audio>
+<script>
+(function(){
+"use strict";
+var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var COLORS=["#00f0ff","#ff2e88","#9d4dff","#b6ff00"];
+/* 入场黑客入侵撕裂 */
+if(!reduced){var boot=document.createElement("div");boot.id="boot";
+ for(var i=0;i<10;i++){var s=document.createElement("div");s.className="strip";s.style.top=(i*10)+"%";s.style.height="10.2%";boot.appendChild(s);}
+ var bt=document.createElement("div");bt.className="bootText";bt.innerHTML="ACCESS GRANTED<small>老板的赛博空间 // 信号接入中</small>";boot.appendChild(bt);
+ document.body.appendChild(boot);
+ setTimeout(function(){bt.style.transition="opacity .25s";bt.style.opacity="0";
+  boot.querySelectorAll(".strip").forEach(function(el,j){el.style.transition="transform .55s cubic-bezier(.7,0,.2,1) "+(j*45)+"ms";el.style.transform="translateX("+(j%2?112:-112)+"%) skewX("+(j%2?-8:8)+"deg)";});
+  setTimeout(function(){boot.remove();},1250);},950);}
+/* 拖曳霓虹粒子流 + 点击环形数据扫描波（独立画布，数量受控） */
+var cv=document.getElementById("fxCanvas"),ctx=cv.getContext("2d"),W,H,trail=[],rings=[],lastX=-99,lastY=-99;
+function rs(){var d=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cv.style.width=W+"px";cv.style.height=H+"px";ctx.setTransform(d,0,0,d,0,0);}
+rs();addEventListener("resize",rs);
+addEventListener("pointermove",function(e){
+ if(Math.hypot(e.clientX-lastX,e.clientY-lastY)<7)return;lastX=e.clientX;lastY=e.clientY;
+ var cap=innerWidth<760?70:160;
+ for(var i=0;i<3&&trail.length<cap;i++)trail.push({x:e.clientX+(Math.random()-.5)*10,y:e.clientY+(Math.random()-.5)*10,vx:(Math.random()-.5)*1.6,vy:-.4-Math.random()*1.4,r:1+Math.random()*2.6,life:1,c:COLORS[Math.floor(Math.random()*4)]});
+},{passive:true});
+addEventListener("pointerdown",function(e){
+ if(e.target.closest("a,button,nav"))return;
+ rings.push({x:e.clientX,y:e.clientY,r:6,life:1});
+ for(var i=0;i<22;i++){var a=i/22*6.283;trail.push({x:e.clientX,y:e.clientY,vx:Math.cos(a)*(1.5+Math.random()*2.5),vy:Math.sin(a)*(1.5+Math.random()*2.5),r:1.2+Math.random()*2.2,life:1,c:COLORS[i%4]});}
+},{passive:true});
+(function loop(){
+ requestAnimationFrame(loop);if(document.hidden)return;ctx.clearRect(0,0,W,H);
+ trail=trail.filter(function(p){return p.life>0;});
+ trail.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy-=.015;p.life-=.022;
+  ctx.globalAlpha=Math.max(p.life,0);ctx.beginPath();ctx.arc(p.x,p.y,p.r*p.life+0.3,0,6.29);
+  ctx.fillStyle=p.c;ctx.shadowColor=p.c;ctx.shadowBlur=14;ctx.fill();});
+ ctx.shadowBlur=0;rings=rings.filter(function(r){return r.life>0;});
+ rings.forEach(function(r){r.r+=7;r.life-=.02;
+  [0,26,52].forEach(function(off,k){ctx.globalAlpha=Math.max(r.life-k*.28,0);
+   ctx.beginPath();ctx.arc(r.x,r.y,Math.max(r.r-off,1),0,6.29);
+   ctx.strokeStyle=k%2?"#ff2e88":"#00f0ff";ctx.lineWidth=2;
+   ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=16;ctx.stroke();});
+  ctx.shadowBlur=0;ctx.globalAlpha=Math.max(r.life,0);ctx.strokeStyle="#b6ff00";ctx.lineWidth=1;
+  for(var i=0;i<12;i++){var a=i/12*6.283;ctx.beginPath();
+   ctx.moveTo(r.x+Math.cos(a)*r.r,r.y+Math.sin(a)*r.r);
+   ctx.lineTo(r.x+Math.cos(a)*(r.r+14),r.y+Math.sin(a)*(r.r+14));ctx.stroke();}});
+ ctx.globalAlpha=1;
+})();
+/* 卡片 hover 故障碎裂像素块 */
+document.querySelectorAll(".card").forEach(function(card){
+ card.addEventListener("pointerenter",function(){
+  if(reduced)return;var r=card.getBoundingClientRect();
+  for(var i=0;i<16;i++){var px=document.createElement("span");px.className="pixel";
+   var sz=4+Math.random()*14;px.style.width=sz+"px";px.style.height=(sz*.55)+"px";
+   px.style.left=(Math.random()*92)+"%";px.style.top=(Math.random()*92)+"%";
+   px.style.background=COLORS[i%4];px.style.boxShadow="0 0 12px "+COLORS[i%4];
+   px.style.setProperty("--dx",((Math.random()-.5)*130)+"px");
+   px.style.setProperty("--dy",((Math.random()-.5)*90)+"px");
+   card.appendChild(px);setTimeout(function(el){el.remove();},700,px);}
+ });
+});
+/* 音乐播放器：点击播放/暂停，不自动播放 */
+var btn=document.getElementById("musicBtn"),audio=document.getElementById("bgm"),icon=document.getElementById("musicIcon");
+audio.volume=.55;
+btn.addEventListener("click",function(){
+ if(audio.paused){audio.play().then(function(){btn.classList.add("playing");icon.textContent="❚❚";}).catch(function(){icon.textContent="▶";});}
+ else{audio.pause();btn.classList.remove("playing");icon.textContent="▶";}
+});
+var foot=document.querySelector("footer");
+if(foot){var credit=document.createElement("p");credit.style.cssText="width:100%;font-size:12px;color:#888";
+ credit.textContent='Music: "Neon Laser Horizon" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0';
+ foot.appendChild(credit);}
+})();
+</script>
