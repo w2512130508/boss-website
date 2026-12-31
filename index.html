@@ -265,3 +265,15 @@ if(foot){var credit=document.createElement("p");credit.style.cssText="width:100%
  foot.appendChild(credit);}
 })();
 </script>
+
+<!-- 主题图：赛博城市夜景 cyber-city.webp -->
+<style>
+.llama{font-size:0;line-height:0}
+.llama img{display:block;width:min(880px,90vw);height:auto;max-height:56svh;object-fit:cover;border:1px solid rgba(0,240,255,.85);border-radius:24px;box-shadow:0 0 28px rgba(0,240,255,.65),0 0 72px rgba(255,46,136,.55);animation:cityBreathe 3.2s ease-in-out infinite}
+@keyframes cityBreathe{0%,100%{box-shadow:0 0 22px rgba(0,240,255,.55),0 0 56px rgba(255,46,136,.4)}50%{box-shadow:0 0 40px rgba(255,46,136,.8),0 0 96px rgba(0,240,255,.65)}}
+.visor{display:none}
+@media(max-width:760px){.llama img{width:92vw;max-height:44svh;border-radius:18px}}
+</style>
+<script>
+(function(){var box=document.querySelector('.llama');if(!box)return;box.removeAttribute('role');box.removeAttribute('aria-label');box.innerHTML='<img src="cyber-city.webp" alt="赛博城市夜景 — 老板的赛博空间" fetchpriority="high">';})();
+</script>
